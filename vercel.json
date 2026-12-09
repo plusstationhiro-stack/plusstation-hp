@@ -2,19 +2,13 @@
   "buildCommand": "npm run build",
   "outputDirectory": ".",
   "framework": null,
-  "redirects": [
-    {
-      "source": "/contact",
-      "destination": "https://docs.google.com/forms/d/e/1FAIpQLSejtY6B5naPM6H2yKKAnMXkYXdOmvDeRB_jo1X9jZT2RwYt1A/viewform",
-      "permanent": false
-    }
-  ],
   "rewrites": [
     { "source": "/reset-password", "destination": "/reset-password.html" },
     { "source": "/app", "destination": "/pages/app.html" },
     { "source": "/lp/team", "destination": "/pages/lp-team.html" },
     { "source": "/team", "destination": "/pages/team.html" },
     { "source": "/team/guide", "destination": "/pages/team-guide.html" },
+    { "source": "/contact", "destination": "/pages/contact.html" },
     { "source": "/company", "destination": "/pages/company.html" },
     { "source": "/news", "destination": "/pages/news.html" },
     { "source": "/news/:slug", "destination": "/pages/news/:slug.html" },

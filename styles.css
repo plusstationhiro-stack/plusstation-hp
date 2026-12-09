@@ -6320,11 +6320,18 @@ img { max-width: 100%; display: block; }
   background: #fff;
 }
 .lp-team-inquiry {
+  --lp-ink: #101510;
+  --lp-muted: #3f4a3f;
+  --lp-soft: #667066;
+  --lp-line: rgba(18, 23, 18, 0.1);
+  --lp-green: #4fa000;
+  --lp-green-deep: #3a7a14;
   margin-top: 1.6rem;
   padding: 1.35rem 1.1rem 1.5rem;
   border: 1px solid var(--lp-line);
   border-radius: 0.85rem;
   background: #fff;
+  color: var(--lp-ink);
 }
 .lp-team-inquiry__intro {
   margin: 0 0 1.35rem;
@@ -6479,6 +6486,22 @@ img { max-width: 100%; display: block; }
   color: var(--lp-soft);
   font-size: 0.75rem;
   line-height: 1.7;
+}
+.wrap--narrow {
+  width: min(100% - 2.25rem, 640px);
+  margin-left: auto;
+  margin-right: auto;
+}
+.contact-page .lp-team-inquiry {
+  margin-top: 0;
+}
+.contact-page .lp-team-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
 }
 .lp-team-sticky-cta {
   position: fixed;

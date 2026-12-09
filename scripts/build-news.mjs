@@ -14,8 +14,7 @@ const listPath = path.join(root, "pages", "news.html");
 const indexPath = path.join(root, "index.html");
 
 const SITE = "https://plus-station.jp";
-const CONTACT_FORM =
-  "https://docs.google.com/forms/d/e/1FAIpQLSejtY6B5naPM6H2yKKAnMXkYXdOmvDeRB_jo1X9jZT2RwYt1A/viewform";
+const CONTACT_FORM = "/contact";
 
 const FONT_LINKS = `
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,7 +62,7 @@ function nav(active) {
   return items
     .map(([label, href, key]) => {
       const cur = key === active ? ' aria-current="page"' : "";
-      const external = key === "contact" ? ' target="_blank" rel="noopener noreferrer"' : "";
+      const external = "";
       return `<a href="${href}"${cur}${external}>${label}</a>`;
     })
     .join("\n            ");
@@ -79,7 +78,7 @@ function footer() {
             <a href="/pages/app.html">個人向け</a>
             <a href="/pages/news.html">お知らせ</a>
             <a href="/pages/company.html">会社概要</a>
-            <a href="${CONTACT_FORM}" target="_blank" rel="noopener noreferrer">導入の相談</a>
+            <a href="${CONTACT_FORM}">導入の相談</a>
             <a href="/pages/privacy.html">プライバシーポリシー</a>
             <a href="/pages/terms.html">利用規約</a>
             <a href="/pages/tokusho.html">特定商取引法に基づく表記</a>
