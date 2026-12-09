@@ -1,8 +1,8 @@
 /**
- * Meta Pixel CTA クリック計測
+ * Meta Pixel CTA クリック計測（サイト共通）
  * ※ベースコード（init / PageView）は各ページ head のインラインに置く
  *
- * - Lead: フォーム送信成功時のみ（inquiry-form.js 側）
+ * - /lp/team の Lead / FormSubmit は pages/lp-team.html 側で計測
  * - Contact: LINE（相談・資料）クリック
  */
 (function () {

@@ -1,10 +1,4 @@
 (function () {
-  function trackLead(contentName) {
-    if (typeof fbq === "function") {
-      fbq("track", "Lead", { content_name: contentName || "inquiry_form_submit" });
-    }
-  }
-
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
@@ -30,9 +24,22 @@
     } catch (e) {}
   }
 
+  function trackFormSuccess(options) {
+    if (typeof fbq !== "function") return;
+    if (options.successEvent === "FormSubmit") {
+      fbq("trackCustom", "FormSubmit", {
+        content_name: options.successContentName || "lp_team_form"
+      });
+      return;
+    }
+    if (options.successEvent === "none") return;
+    fbq("track", "Lead", {
+      content_name: options.leadContentName || "inquiry_form_submit"
+    });
+  }
+
   window.initInquiryForm = function (options) {
     options = options || {};
-    var leadName = options.leadContentName || "inquiry_form_submit";
     var form = document.getElementById("lp-team-inquiry-form");
     var successBox = document.getElementById("lp-team-inquiry-success");
     var formError = document.getElementById("lp-team-inquiry-error");
@@ -42,6 +49,7 @@
 
     var turnstileWidgetId = null;
     var turnstileToken = "";
+    var successTracked = false;
 
     captureUtm();
 
@@ -179,7 +187,10 @@
           if (result.okHttp && result.data && result.data.ok) {
             form.hidden = true;
             successBox.hidden = false;
-            trackLead(leadName);
+            if (!successTracked) {
+              successTracked = true;
+              trackFormSuccess(options);
+            }
             return;
           }
 

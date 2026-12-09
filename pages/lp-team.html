@@ -28,24 +28,24 @@
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/components/team-experience-demo/team-experience-demo.css" />
     <script src="/components/team-experience-demo/team-experience-demo.js" defer></script>
-    <!-- Meta Pixel Code -->
+    <!-- Meta Pixel Code（/lp/team のみ） -->
     <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1748548186208932');
-    fbq('track', 'PageView');
+      var META_PIXEL_ID = "1748548186208932";
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', META_PIXEL_ID);
+      fbq('track', 'PageView');
     </script>
     <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=1748548186208932&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
-    <script src="/meta-pixel.js"></script>
   </head>
   <body>
     <main class="lp-team-page">
@@ -724,11 +724,11 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script>
       (function () {
-        var buttons = document.querySelectorAll(".js-lp-team-lead");
         var formSection = document.getElementById("lp-team-form");
         var inquiryAnchor = document.getElementById("inquiry-form");
         var heroCta = document.getElementById("lp-team-hero-cta");
         var sticky = document.getElementById("lp-team-sticky-cta");
+        var leadTracked = false;
 
         function scrollToForm() {
           var target = inquiryAnchor || formSection;
@@ -737,10 +737,22 @@
           }
         }
 
-        buttons.forEach(function (button) {
-          button.addEventListener("click", function () {
-            scrollToForm();
-          });
+        function trackLeadOnce() {
+          if (leadTracked) return;
+          leadTracked = true;
+          if (typeof fbq === "function") {
+            fbq("track", "Lead", { content_name: "lp_team_cta" });
+          }
+        }
+
+        document.addEventListener("click", function (event) {
+          var button =
+            event.target && event.target.closest
+              ? event.target.closest(".js-lp-team-lead")
+              : null;
+          if (!button) return;
+          trackLeadOnce();
+          scrollToForm();
         });
 
         if ("IntersectionObserver" in window && sticky && formSection && heroCta) {
@@ -790,7 +802,10 @@
           heroObserver.observe(heroCta);
         }
 
-        initInquiryForm({ leadContentName: "lp_team_form_submit" });
+        initInquiryForm({
+          successEvent: "FormSubmit",
+          successContentName: "lp_team_form"
+        });
       })();
     </script>
   </body>
