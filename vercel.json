@@ -12,6 +12,7 @@
   "rewrites": [
     { "source": "/reset-password", "destination": "/reset-password.html" },
     { "source": "/app", "destination": "/pages/app.html" },
+    { "source": "/lp/team", "destination": "/pages/lp-team.html" },
     { "source": "/team", "destination": "/pages/team.html" },
     { "source": "/team/guide", "destination": "/pages/team-guide.html" },
     { "source": "/company", "destination": "/pages/company.html" },
