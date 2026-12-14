@@ -4762,6 +4762,12 @@ img { max-width: 100%; display: block; }
 .lp-team-section--price {
   padding-block: clamp(3rem, 6.5vw, 4.25rem);
 }
+.lp-team-section--price {
+  background:
+    linear-gradient(180deg, rgba(79, 160, 0, 0.06), rgba(79, 160, 0, 0.03)),
+    var(--lp-surface);
+  border-block: 1px solid rgba(79, 160, 0, 0.12);
+}
 .lp-team-demo-mount {
   margin-top: 2.75rem;
   padding-bottom: 5.5rem;
@@ -5686,6 +5692,30 @@ img { max-width: 100%; display: block; }
   word-break: keep-all;
   overflow-wrap: break-word;
   line-break: strict;
+}
+.lp-team-page .lp-team-price-label {
+  margin: 1.35rem 0 0;
+  color: var(--lp-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+.lp-team-page .lp-team-price-amount {
+  margin: 0.4rem 0 0;
+  max-width: 18em;
+  color: var(--lp-green);
+  font-size: clamp(1.55rem, 4.8vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.lp-team-price-amount + .lp-team-price-copy {
+  margin-top: 1.15rem;
+}
+.lp-team-price-copy + .lp-team-price-copy {
+  margin-top: 0.85rem;
 }
 .lp-team-price-copy + .lp-team-button {
   margin-top: 1.6rem;
