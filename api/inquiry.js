@@ -113,9 +113,7 @@ module.exports = async function handler(req, res) {
   if (!teamSize || !SIZE_LABELS[teamSize]) {
     fieldErrors.teamSize = "入力してください";
   }
-  if (!features.length) {
-    fieldErrors.features = "入力してください";
-  } else if (features.some(function (f) { return !FEATURE_LABELS[f]; })) {
+  if (features.some(function (f) { return !FEATURE_LABELS[f]; })) {
     fieldErrors.features = "入力してください";
   }
 
@@ -176,7 +174,7 @@ module.exports = async function handler(req, res) {
       from: "Plus Station Team フォーム <no-reply@plus-station.jp>",
       to: ["plusstation.hiro@gmail.com"],
       replyTo: email,
-      subject: teamName + "（料金の目安）",
+      subject: teamName + "（お問い合わせ）",
       text: notifyBody
     });
 

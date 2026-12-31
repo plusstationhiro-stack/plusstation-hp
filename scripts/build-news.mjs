@@ -262,7 +262,7 @@ fs.writeFileSync(
   shell({
     title: "お知らせ・導入実績｜++Station",
     description:
-      "株式会社Plus Stationのお知らせ・パートナーシップ・導入実績。シュバルバスケットボールクラブとの提携など。",
+      "株式会社Plus Stationのお知らせ・パートナーシップ・導入実績。シュヴァルバスケットボールクラブとの提携など。",
     activeNav: "news",
     main: listMain,
     canonical: `${SITE}/news`,

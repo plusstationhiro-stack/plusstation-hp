@@ -17,7 +17,7 @@ alwaysApply: true
 - チーム CTA = お問い合わせフォーム／個人 CTA = App Store・Google Play（個人に問い合わせを置かない）
 - 法的 3 点（プライバシー・利用規約 EULA・特商法）は `plusstation-new` の既存文言を流用。勝手に書き換えない
 - Studio は使わない。ニュースは `content/news.json` → `npm run build:news`
-- 公開実績の第一弾はシュバル（CHEVAL）。被リンク受け皿 URL を大切にする
+- 公開実績の第一弾はシュヴァル（CHEVAL）。被リンク受け皿 URL を大切にする
 - 千葉ジェッツ等の未発表チーム名は載せない
 - Studio 審査中の規約・プライバシー URL は触らない
 

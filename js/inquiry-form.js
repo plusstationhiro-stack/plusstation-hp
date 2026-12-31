@@ -61,7 +61,9 @@
             ? "入力してください"
             : el.getAttribute("data-error-for") === "turnstile"
               ? "確認を完了してください"
-              : "入力してください";
+              : el.getAttribute("data-error-for") === "consent"
+                ? "同意してください"
+                : "入力してください";
       });
       formError.hidden = true;
       formError.textContent = "";
@@ -129,7 +131,20 @@
       );
       var message = form.message.value.trim();
       var website = form.website.value.trim();
+      var hasTypeField = !!form.querySelector('input[name="inquiryType"]');
+      var typeEl = form.querySelector('input[name="inquiryType"]:checked');
+      var inquiryType = typeEl ? typeEl.value : "";
+      var consentEl = form.querySelector('input[name="consent"]');
       var hasError = false;
+
+      if (hasTypeField && !inquiryType) {
+        showFieldError("inquiryType");
+        hasError = true;
+      }
+      if (consentEl && !consentEl.checked) {
+        showFieldError("consent");
+        hasError = true;
+      }
 
       if (!teamName) {
         showFieldError("teamName");
@@ -150,7 +165,7 @@
         showFieldError("teamSize");
         hasError = true;
       }
-      if (!features.length) {
+      if (!features.length && !form.querySelector('[data-optional="features"]')) {
         showFieldError("features");
         hasError = true;
       }
@@ -159,6 +174,10 @@
         hasError = true;
       }
       if (hasError) return;
+
+      if (inquiryType) {
+        message = "お問い合わせ種別：" + inquiryType + (message ? "\n\n" + message : "");
+      }
 
       submitBtn.disabled = true;
       submitBtn.textContent = "送信中…";

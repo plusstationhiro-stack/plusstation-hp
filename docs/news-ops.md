@@ -22,7 +22,7 @@ Studio は使わない。このリポジトリの静的サイトが正。
   "summary": "一覧・トップ用の短い要約",
   "published": true,
   "image": "/assets/news/cheval-logo.jpg",
-  "imageAlt": "シュバルバスケットボールクラブのロゴ",
+  "imageAlt": "シュヴァルバスケットボールクラブのロゴ",
   "body": [
     "段落1",
     "段落2"
@@ -34,7 +34,7 @@ Studio は使わない。このリポジトリの静的サイトが正。
 - `partnerUrl` は任意。パートナーロゴクリック時の外部リンク（例: CHEVAL 公式 `https://chevalbasketballclub.1web.jp/`）。本文リンクは自社ニュース記事のまま
 - `published: false` → 本番に出ない（下書き）
 - 千葉ジェッツ等、発表前は出さない
-- **シュバル（CHEVAL）** は第一弾（ロゴ許諾あり・`assets/news/cheval-logo.jpg`）
+- **シュヴァル（CHEVAL）** は第一弾（ロゴ許諾あり・`assets/news/cheval-logo.jpg`）
 
 ## 画像フォルダ
 
